@@ -47,7 +47,7 @@ TERM xterm*
 #NORMAL 00 # no color code at all
 #FILE 00 # regular file: use no color at all
 RESET 0
-DIR 01;38;5;214 # directory (amber, distinct from prompt blue)
+DIR 01;38;5;214 # directory (pale yellow via Ghostty palette 214, distinct from the cyan prompt path)
 LINK 01;36
 MULTIHARDLINK 00
 FIFO 40;33
