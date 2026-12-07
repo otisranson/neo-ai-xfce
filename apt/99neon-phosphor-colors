@@ -1,0 +1,5 @@
+// Neon Phosphor: pale cyan package names (matches the bash prompt path)
+// instead of ANSI green. Values hold a literal ESC byte.
+APT::Color::Action::Install "[1;38;2;170;235;255m";
+APT::Color::Action::Install-Dependencies "[1;38;2;170;235;255m";
+APT::Color::Action::Upgrade "[1;38;2;170;235;255m";
