@@ -48,3 +48,7 @@ Open a new shell afterwards.
 - The apt file contains literal ESC bytes. Copy it as a file rather than pasting its text.
   Test it without installing anything: `apt install -s cowsay`.
 - Tested on Ubuntu with apt 3.3.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
