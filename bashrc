@@ -149,12 +149,12 @@ __ps1_build() {
 }
 PROMPT_COMMAND="__ps1_build${PROMPT_COMMAND:+; $PROMPT_COMMAND}"
 
-# Neon Phosphor: all apt package lists in pale cyan (see ~/.local/bin/apt-colorize).
+# Neon Phosphor: apt package lists in pale cyan, upgrades and removals hot pink (see ~/.local/bin/apt-colorize).
 # Runs apt in a pty via `script` so progress bars, width and prompts still work.
 _apt_cyan() {
     if [[ -t 1 ]] && command -v apt-colorize >/dev/null; then
         local c=$'\e[1;38;2;170;235;255m'
-        script -qefc "$(printf '%q ' "$@" -o "APT::Color::Action::Remove=$c" -o "APT::Color::Action::Downgrade=$c")" /dev/null | apt-colorize
+        script -qefc "$(printf '%q ' "$@" -o "APT::Color::Action::Downgrade=$c")" /dev/null | apt-colorize
         return "${PIPESTATUS[0]}"
     fi
     command "$@"

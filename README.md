@@ -12,8 +12,8 @@ The Ghostty theme itself (palette, CRT shader, title bar) lives in
 | --- | --- | --- |
 | `bashrc` | `~/.bashrc` | Boxed two-line prompt with git branch; ❯ turns red on failure |
 | `dircolors` | `~/.dircolors` | `ls` colours (the bashrc loads this file) |
-| `apt/99neon-phosphor-colors` | `/etc/apt/apt.conf.d/` | Pale cyan package names in `apt install` / `upgrade`, in place of ANSI green |
-| `apt/apt-colorize` | `~/.local/bin/` | Filter the bashrc runs `apt` through, so every package list is pale cyan (see below) |
+| `apt/99neon-phosphor-colors` | `/etc/apt/apt.conf.d/` | Package names: pale cyan for installs, hot pink for upgrades and removals; hot pink field names in `apt show` |
+| `apt/apt-colorize` | `~/.local/bin/` | Filter the bashrc runs `apt` through, so the lists apt leaves uncoloured are pale cyan too (see below) |
 | `claude/neon-phosphor.json` | `~/.claude/themes/` | Claude Code theme: hot pink accents, cyan permissions, mint text on violet-black (see below) |
 
 ## Prompt
@@ -48,12 +48,19 @@ Open a new shell afterwards. In Claude Code, pick **Neon Phosphor** with `/theme
 
 apt has colour settings only for the Installing, Upgrading, Removing and Downgrading
 lists. It always prints Suggested, Recommended and auto-removable packages uncoloured.
-To make every list pale cyan, the bashrc wraps `apt`, `apt-get` and `sudo apt …`:
+To colour those too, the bashrc wraps `apt`, `apt-get` and `sudo apt …`:
 
 - apt runs inside a pty (`script`), so progress bars, column width and prompts work as usual.
 - Its output goes through `apt-colorize`, which colours the indented lines under each
-  list header. The Summary counts are left alone.
-- The Removing and Downgrading lists get pale cyan through `-o` options on the command line.
+  list header pale cyan. Upgrading and REMOVING lists keep apt's own colour (hot pink,
+  from the apt file). The Summary counts are left alone.
+- The Downgrading list gets pale cyan through an `-o` option on the command line.
+
+| List | Colour |
+| --- | --- |
+| Installing, Installing dependencies, Downgrading, Suggested, Recommended, … | pale cyan `#aaebff` |
+| Upgrading, REMOVING | hot pink `#ff69b4` |
+| `apt show` field names and package name | hot pink `#ff69b4` |
 
 The wrapper only acts when output goes to a terminal and `apt-colorize` is on your `PATH`.
 Otherwise it runs apt untouched.
