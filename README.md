@@ -13,6 +13,7 @@ The Ghostty theme itself (palette, CRT shader, title bar) lives in
 | `bashrc` | `~/.bashrc` | Boxed two-line prompt with git branch; ❯ turns red on failure |
 | `dircolors` | `~/.dircolors` | `ls` colours (the bashrc loads this file) |
 | `apt/99neon-phosphor-colors` | `/etc/apt/apt.conf.d/` | Pale cyan package names in `apt install` / `upgrade`, in place of ANSI green |
+| `apt/apt-colorize` | `~/.local/bin/` | Filter the bashrc runs `apt` through, so every package list is pale cyan (see below) |
 
 ## Prompt
 
@@ -36,9 +37,24 @@ The Ghostty theme itself (palette, CRT shader, title bar) lives in
 cp dircolors ~/.dircolors
 cp bashrc ~/.bashrc     # or merge the "Boxed two-line prompt" section into yours
 sudo install -m 644 apt/99neon-phosphor-colors /etc/apt/apt.conf.d/
+install -Dm 755 apt/apt-colorize ~/.local/bin/apt-colorize
 ```
 
 Open a new shell afterwards.
+
+## apt package lists
+
+apt has colour settings only for the Installing, Upgrading, Removing and Downgrading
+lists. It always prints Suggested, Recommended and auto-removable packages uncoloured.
+To make every list pale cyan, the bashrc wraps `apt`, `apt-get` and `sudo apt …`:
+
+- apt runs inside a pty (`script`), so progress bars, column width and prompts work as usual.
+- Its output goes through `apt-colorize`, which colours the indented lines under each
+  list header. The Summary counts are left alone.
+- The Removing and Downgrading lists get pale cyan through `-o` options on the command line.
+
+The wrapper only acts when output goes to a terminal and `apt-colorize` is on your `PATH`.
+Otherwise it runs apt untouched.
 
 ## Notes
 
