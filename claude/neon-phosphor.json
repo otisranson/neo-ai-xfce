@@ -22,7 +22,7 @@
     "userMessageBackgroundHover": "#4a3b66",
     "bashMessageBackgroundColor": "#1a1029",
     "memoryBackgroundColor": "#1a1029",
-    "success": "#4ce64c",
+    "success": "#ff5faf",
     "error": "#ff2e63",
     "warning": "#ff9c5f"
   }

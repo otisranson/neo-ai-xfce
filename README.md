@@ -86,7 +86,7 @@ colours below. Anything it doesn't override comes from your terminal's ANSI pale
 | Auto-accept | light pink `#ff7ae6` |
 | Message backgrounds | deep violet `#1a1029` |
 | Prompt border | dusk violet `#4a3b66` |
-| Success / error / warning | green `#4ce64c` / red `#ff2e63` / peach-orange `#ff9c5f` |
+| Success / error / warning | hot pink `#ff5faf` / red `#ff2e63` / peach-orange `#ff9c5f` |
 
 ## Conky
 
