@@ -80,7 +80,19 @@ colours below. Anything it doesn't override comes from your terminal's ANSI pale
 | Auto-accept | light pink `#ff7ae6` |
 | Message backgrounds | deep violet `#1a1029` |
 | Prompt border | dusk violet `#4a3b66` |
-| Success / error / warning | green `#4ce64c` / red `#ff2e63` / amber `#ffb000` |
+| Success / error / warning | green `#4ce64c` / red `#ff2e63` / peach-orange `#ff9c5f` |
+
+## Peach-orange accent
+
+`#ff9c5f` replaces the old amber across the setup. Keep these in step when changing it:
+
+| Where | Setting |
+| --- | --- |
+| Ghostty (`config.ghostty`) | `palette = 3` and `4` = `#ff9c5f`; bright `11` and `12` = `#ffbd94` |
+| Conky (`conky.conf`) | `color4 = 'ff9c5f'` (AM/PM, memory and disk bars, "offline") |
+| Claude Code (`claude/neon-phosphor.json`) | `warning` |
+
+Ghostty's ANSI blue slots use the accent too, so anything a program draws in blue shows peach.
 
 ## Notes
 
