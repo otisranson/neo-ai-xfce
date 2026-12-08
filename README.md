@@ -30,7 +30,8 @@ The Ghostty theme itself (palette, CRT shader, title bar) lives in
 | Frame | slate lavender `#8787af` |
 | User | mint (ANSI bright green) |
 | `@` and clock | near-white `#dadada` |
-| Host and path | pale cyan `#aaebff` |
+| Host | hot pink `#ff5faf` |
+| Path | pale cyan `#aaebff` |
 | Git branch | ANSI bright magenta |
 | ❯ | hot pink `#ff5faf`, red after a failed command |
 

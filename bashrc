@@ -141,7 +141,7 @@ __ps1_build() {
     [ "$status" -ne 0 ] && arrow=$red
 
     PS1="\[\e]0;\u@\h: \w\a\]"
-    PS1+="${dim}┌─[${green}\u${grey}@${blue}\h${dim}]─[${blue}\w${dim}]"
+    PS1+="${dim}┌─[${green}\u${grey}@${ok}\h${dim}]─[${blue}\w${dim}]"
     [ -n "$branch" ] && PS1+="─[${mag}${branch}${dim}]"
     PS1+="─[${grey}\D{%-I:%M %P}${dim}]${reset}\n"
     PS1+="${dim}└─${arrow}❯${reset} "
