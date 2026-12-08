@@ -14,6 +14,7 @@ The Ghostty theme itself (palette, CRT shader, title bar) lives in
 | `dircolors` | `~/.dircolors` | `ls` colours (the bashrc loads this file) |
 | `apt/99neon-phosphor-colors` | `/etc/apt/apt.conf.d/` | Pale cyan package names in `apt install` / `upgrade`, in place of ANSI green |
 | `apt/apt-colorize` | `~/.local/bin/` | Filter the bashrc runs `apt` through, so every package list is pale cyan (see below) |
+| `claude/neon-phosphor.json` | `~/.claude/themes/` | Claude Code theme: hot pink accents, cyan permissions, mint text on violet-black (see below) |
 
 ## Prompt
 
@@ -38,9 +39,10 @@ cp dircolors ~/.dircolors
 cp bashrc ~/.bashrc     # or merge the "Boxed two-line prompt" section into yours
 sudo install -m 644 apt/99neon-phosphor-colors /etc/apt/apt.conf.d/
 install -Dm 755 apt/apt-colorize ~/.local/bin/apt-colorize
+install -Dm 644 claude/neon-phosphor.json ~/.claude/themes/neon-phosphor.json
 ```
 
-Open a new shell afterwards.
+Open a new shell afterwards. In Claude Code, pick **Neon Phosphor** with `/theme`.
 
 ## apt package lists
 
@@ -55,6 +57,23 @@ To make every list pale cyan, the bashrc wraps `apt`, `apt-get` and `sudo apt â€
 
 The wrapper only acts when output goes to a terminal and `apt-colorize` is on your `PATH`.
 Otherwise it runs apt untouched.
+
+## Claude Code theme
+
+`claude/neon-phosphor.json` builds on Claude Code's `dark-ansi` theme and overrides the
+colours below. Anything it doesn't override comes from your terminal's ANSI palette.
+
+| Element | Colour |
+| --- | --- |
+| Claude accent, selection, prompt border shimmer | hot pink `#ff2bd6` (shimmer `#ff7ae6`) |
+| Text | mint `#c4ffc4` |
+| Secondary and inactive text | lavender grey `#c8c3e0` |
+| Permission prompts, suggestions | cyan `#00f0ff` |
+| Plan mode | pale cyan `#7af8ff` |
+| Auto-accept | light pink `#ff7ae6` |
+| Message backgrounds | deep violet `#1a1029` |
+| Prompt border | dusk violet `#4a3b66` |
+| Success / error / warning | green `#4ce64c` / red `#ff2e63` / amber `#ffb000` |
 
 ## Notes
 
