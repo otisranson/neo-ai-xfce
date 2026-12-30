@@ -76,12 +76,17 @@ Otherwise it runs apt untouched.
 `claude/neon-phosphor.json` builds on Claude Code's `dark-ansi` theme and overrides the
 colours below. Anything it doesn't override comes from your terminal's ANSI palette.
 
+The two marker colours only glow with the Neon Phosphor Ghostty shader. Keep them
+in step with `SEL_KEY` and `OPT_KEY` in its `shaders/crt.glsl`, and use them for nothing else.
+
 | Element | Colour |
 | --- | --- |
-| Claude accent, selection, prompt border shimmer | hot pink `#ff2bd6` (shimmer `#ff7ae6`) |
+| Claude accent, prompt border shimmer | hot pink `#ff2bd6` (shimmer `#ff7ae6`) |
+| Selection | marker `#0c3a1a`: the Ghostty shader makes it see-through and pulses a green halo around it |
 | Text | mint `#c4ffc4` |
 | Secondary and inactive text | lavender grey `#c8c3e0` |
-| Permission prompts, suggestions | cyan `#00f0ff` |
+| Permission prompts | cyan `#00f0ff` |
+| Suggestions and highlighted menu options | marker `#00eef8`, near-identical to cyan: the Ghostty shader pulses a cyan halo around it |
 | Plan mode | pale cyan `#7af8ff` |
 | Auto-accept | light pink `#ff7ae6` |
 | Message backgrounds | deep violet `#1a1029` |
