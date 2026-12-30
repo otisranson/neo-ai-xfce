@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Cairo-Dock
+Comment=Animated dock, started in OpenGL mode once the compositor is up
+Exec=sh -c "sleep 5 && cairo-dock -o"
+Icon=cairo-dock
+X-GNOME-Autostart-enabled=true

@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Conky
+Comment=Neon Phosphor desktop widgets
+Exec=sh -c "sleep 5 && conky -d -c ~/.config/conky/conky.conf"
+Icon=utilities-system-monitor
+X-GNOME-Autostart-enabled=true
