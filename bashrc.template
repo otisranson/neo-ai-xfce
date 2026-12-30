@@ -1,0 +1,66 @@
+# Neon Phosphor additions for ~/.bashrc.
+# Keep Ubuntu's stock ~/.bashrc (it already loads ~/.dircolors) and source this from it:
+#   install -Dm 644 bashrc.template ~/.bashrc.neon-phosphor
+#   grep -qF '.bashrc.neon-phosphor' ~/.bashrc || echo '[ -f ~/.bashrc.neon-phosphor ] && . ~/.bashrc.neon-phosphor' >> ~/.bashrc
+# Put no tokens or keys in here: this file is public. Keep secrets in a file of their own
+# (for example ~/.bashrc.local, chmod 600, never committed) and source that instead.
+
+export PATH="$HOME/.local/bin:$PATH"
+
+# ── Boxed two-line prompt ──────────────────────────────────────────
+# ┌─[user@host]─[~/path]─[branch*]─[hh:mm am]
+# └─❯            (❯ turns red when the last command failed)
+if [ -r /usr/lib/git-core/git-sh-prompt ]; then
+    . /usr/lib/git-core/git-sh-prompt
+    GIT_PS1_SHOWDIRTYSTATE=1      # * unstaged, + staged
+    GIT_PS1_SHOWUNTRACKEDFILES=   # skip untracked scan (slow in big repos)
+fi
+
+__ps1_build() {
+    local status=$?
+    local dim='\[\e[38;5;103m\]' cyan='\[\e[1;96m\]' blue='\[\e[1;38;2;170;235;255m\]'
+    local mag='\[\e[1;95m\]' grey='\[\e[38;5;253m\]' red='\[\e[1;91m\]'
+    local ok='\[\e[1;38;5;205m\]' green='\[\e[1;92m\]' reset='\[\e[0m\]'
+
+    local branch=
+    if declare -F __git_ps1 >/dev/null; then
+        branch=$(__git_ps1 '%s')
+    fi
+
+    local arrow=$ok
+    [ "$status" -ne 0 ] && arrow=$red
+
+    PS1="\[\e]0;\u@\h: \w\a\]"
+    PS1+="${dim}┌─[${green}\u${grey}@${ok}\h${dim}]─[${blue}\w${dim}]"
+    [ -n "$branch" ] && PS1+="─[${mag}${branch}${dim}]"
+    PS1+="─[${grey}\D{%-I:%M %P}${dim}]${reset}\n"
+    PS1+="${dim}└─${arrow}❯${reset} "
+    return $status
+}
+PROMPT_COMMAND="__ps1_build${PROMPT_COMMAND:+; $PROMPT_COMMAND}"
+
+# Neon Phosphor: apt package lists in pale cyan, upgrades and removals hot pink (see ~/.local/bin/apt-colorize).
+# Runs apt in a pty via `script` so progress bars, width and prompts still work.
+_apt_cyan() {
+    if [[ -t 1 ]] && command -v apt-colorize >/dev/null; then
+        local c=$'\e[1;38;2;170;235;255m'
+        script -qefc "$(printf '%q ' "$@" -o "APT::Color::Action::Downgrade=$c")" /dev/null | apt-colorize
+        return "${PIPESTATUS[0]}"
+    fi
+    command "$@"
+}
+apt()     { _apt_cyan apt "$@"; }
+apt-get() { _apt_cyan apt-get "$@"; }
+sudo() {
+    case "$1" in apt|apt-get) _apt_cyan sudo "$@" ;; *) command sudo "$@" ;; esac
+}
+
+# ── Optional toolchains ────────────────────────────────────────────
+# Each line only runs if that tool is installed, so a fresh machine starts cleanly.
+# bun (https://bun.sh)
+if [ -d "$HOME/.bun/bin" ]; then
+    export BUN_INSTALL="$HOME/.bun"
+    export PATH="$BUN_INSTALL/bin:$PATH"
+fi
+# Rust (rustup)
+[ -r "$HOME/.cargo/env" ] && . "$HOME/.cargo/env"
