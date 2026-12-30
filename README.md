@@ -12,8 +12,10 @@ The Ghostty theme itself (palette, CRT shader, title bar) lives in
 | --- | --- | --- |
 | `bashrc` | `~/.bashrc` | Boxed two-line prompt with git branch; ❯ turns red on failure |
 | `dircolors` | `~/.dircolors` | `ls` colours (the bashrc loads this file) |
-| `apt/99neon-phosphor-colors` | `/etc/apt/apt.conf.d/` | Pale cyan package names in `apt install` / `upgrade`, in place of ANSI green |
-| `apt/apt-colorize` | `~/.local/bin/` | Filter the bashrc runs `apt` through, so every package list is pale cyan (see below) |
+| `apt/99neon-phosphor-colors` | `/etc/apt/apt.conf.d/` | Package names: pale cyan for installs, hot pink for upgrades and removals; hot pink field names in `apt show` |
+| `apt/apt-colorize` | `~/.local/bin/` | Filter the bashrc runs `apt` through, so the lists apt leaves uncoloured are pale cyan too (see below) |
+| `conky/conky.conf` | `~/.config/conky/` | Desktop panel: hot pink clock, weather, CPU, memory, disk, network, load (see below) |
+| `conky/weather.py` | `~/.config/conky/` | Current weather for conky, read from the XFCE weather plugin's cache (no network or API key) |
 | `claude/neon-phosphor.json` | `~/.claude/themes/` | Claude Code theme: hot pink accents, cyan permissions, mint text on violet-black (see below) |
 
 ## Prompt
@@ -28,7 +30,8 @@ The Ghostty theme itself (palette, CRT shader, title bar) lives in
 | Frame | slate lavender `#8787af` |
 | User | mint (ANSI bright green) |
 | `@` and clock | near-white `#dadada` |
-| Host and path | pale cyan `#aaebff` |
+| Host | hot pink `#ff5faf` |
+| Path | pale cyan `#aaebff` |
 | Git branch | ANSI bright magenta |
 | ❯ | hot pink `#ff5faf`, red after a failed command |
 
@@ -40,6 +43,9 @@ cp bashrc ~/.bashrc     # or merge the "Boxed two-line prompt" section into your
 sudo install -m 644 apt/99neon-phosphor-colors /etc/apt/apt.conf.d/
 install -Dm 755 apt/apt-colorize ~/.local/bin/apt-colorize
 install -Dm 644 claude/neon-phosphor.json ~/.claude/themes/neon-phosphor.json
+install -Dm 644 conky/conky.conf ~/.config/conky/conky.conf
+install -Dm 755 conky/weather.py ~/.config/conky/weather.py
+conky -d -c ~/.config/conky/conky.conf
 ```
 
 Open a new shell afterwards. In Claude Code, pick **Neon Phosphor** with `/theme`.
@@ -48,12 +54,19 @@ Open a new shell afterwards. In Claude Code, pick **Neon Phosphor** with `/theme
 
 apt has colour settings only for the Installing, Upgrading, Removing and Downgrading
 lists. It always prints Suggested, Recommended and auto-removable packages uncoloured.
-To make every list pale cyan, the bashrc wraps `apt`, `apt-get` and `sudo apt …`:
+To colour those too, the bashrc wraps `apt`, `apt-get` and `sudo apt …`:
 
 - apt runs inside a pty (`script`), so progress bars, column width and prompts work as usual.
 - Its output goes through `apt-colorize`, which colours the indented lines under each
-  list header. The Summary counts are left alone.
-- The Removing and Downgrading lists get pale cyan through `-o` options on the command line.
+  list header pale cyan. Upgrading and REMOVING lists keep apt's own colour (hot pink,
+  from the apt file). The Summary counts are left alone.
+- The Downgrading list gets pale cyan through an `-o` option on the command line.
+
+| List | Colour |
+| --- | --- |
+| Installing, Installing dependencies, Downgrading, Suggested, Recommended, … | pale cyan `#aaebff` |
+| Upgrading, REMOVING | hot pink `#ff69b4` |
+| `apt show` field names and package name | hot pink `#ff69b4` |
 
 The wrapper only acts when output goes to a terminal and `apt-colorize` is on your `PATH`.
 Otherwise it runs apt untouched.
@@ -63,17 +76,50 @@ Otherwise it runs apt untouched.
 `claude/neon-phosphor.json` builds on Claude Code's `dark-ansi` theme and overrides the
 colours below. Anything it doesn't override comes from your terminal's ANSI palette.
 
+The two marker colours only glow with the Neon Phosphor Ghostty shader. Keep them
+in step with `SEL_KEY` and `OPT_KEY` in its `shaders/crt.glsl`, and use them for nothing else.
+
 | Element | Colour |
 | --- | --- |
-| Claude accent, selection, prompt border shimmer | hot pink `#ff2bd6` (shimmer `#ff7ae6`) |
+| Claude accent, prompt border shimmer | hot pink `#ff2bd6` (shimmer `#ff7ae6`) |
+| Selection | marker `#0c3a1a`: the Ghostty shader makes it see-through and pulses a green halo around it |
 | Text | mint `#c4ffc4` |
 | Secondary and inactive text | lavender grey `#c8c3e0` |
-| Permission prompts, suggestions | cyan `#00f0ff` |
+| Permission prompts | cyan `#00f0ff` |
+| Suggestions and highlighted menu options | marker `#00eef8`, near-identical to cyan: the Ghostty shader pulses a cyan halo around it |
 | Plan mode | pale cyan `#7af8ff` |
 | Auto-accept | light pink `#ff7ae6` |
 | Message backgrounds | deep violet `#1a1029` |
 | Prompt border | dusk violet `#4a3b66` |
-| Success / error / warning | green `#4ce64c` / red `#ff2e63` / amber `#ffb000` |
+| Success / error / warning | hot pink `#ff5faf` / red `#ff2e63` / peach-orange `#ff9c5f` |
+
+## Conky
+
+`conky/conky.conf` sits top right on the desktop, on a translucent violet-black panel.
+
+| Element | Colour |
+| --- | --- |
+| Clock digits | hot pink `#ff69b4` |
+| AM/PM, memory and disk bars, "offline" | peach-orange `#ff9c5f` |
+| Section headings, upload graph | magenta `#ff2bd6` |
+| Values, logo, download graph | cyan `#00f0ff` |
+| Text | mint `#c4ffc4` |
+| Rules | dim violet `#4a3b66` |
+
+The weather lines need the XFCE panel's Weather Update plugin, whose cache the script reads.
+The network section watches `wlo1`; change it if your Wi-Fi interface has another name.
+
+## Peach-orange accent
+
+`#ff9c5f` replaces the old amber across the setup. Keep these in step when changing it:
+
+| Where | Setting |
+| --- | --- |
+| Ghostty (`config.ghostty`) | `palette = 3` and `4` = `#ff9c5f`; bright `11` and `12` = `#ffbd94` |
+| Conky (`conky/conky.conf`) | `color4 = 'ff9c5f'` (AM/PM, memory and disk bars, "offline") |
+| Claude Code (`claude/neon-phosphor.json`) | `warning` |
+
+Ghostty's ANSI blue slots use the accent too, so anything a program draws in blue shows peach.
 
 ## Notes
 

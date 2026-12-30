@@ -1,6 +1,7 @@
 #!/usr/bin/perl
 # Neon Phosphor: paint every package list in apt output pale cyan,
 # including the ones apt never colours (Suggested, Recommended, ...).
+# Upgrading/REMOVING lists keep apt's own colour (hot pink, APT::Color::Action::Upgrade/Remove).
 # Reads in chunks so prompts without a newline still show immediately.
 use strict; use warnings; use IO::Select;
 $| = 1;
@@ -16,10 +17,11 @@ sub line {
     my $eol = substr($l, length $body);
     (my $plain = $body) =~ s/$sgr//g;
     if ($in && $plain =~ /^\s+\S/) {
-        print $C, $plain, $R, $eol;
+        if ($in == 2) { print $l } else { print $C, $plain, $R, $eol }
         return;
     }
-    $in = ($plain =~ /^[A-Z][^:]*:\s*$/ && $plain !~ /^Summary:/) ? 1 : 0;
+    $in = ($plain =~ /^[A-Z][^:]*:\s*$/ && $plain !~ /^Summary:/)
+        ? ($plain =~ /^(?:REMOVING|Upgrading):/ ? 2 : 1) : 0;
     print $l;
 }
 

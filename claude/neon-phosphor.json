@@ -2,7 +2,7 @@
   "name": "Neon Phosphor",
   "base": "dark-ansi",
   "overrides": {
-    "selectionBg": "#ff2bd6",
+    "selectionBg": "#0c3a1a",
     "inverseText": "#0a0614",
     "claude": "#ff2bd6",
     "claudeShimmer": "#ff7ae6",
@@ -15,15 +15,15 @@
     "promptBorderShimmer": "#ff2bd6",
     "permission": "#00f0ff",
     "permissionShimmer": "#7af8ff",
-    "suggestion": "#00f0ff",
+    "suggestion": "#00eef8",
     "planMode": "#7af8ff",
     "autoAccept": "#ff7ae6",
     "userMessageBackground": "#1a1029",
     "userMessageBackgroundHover": "#4a3b66",
     "bashMessageBackgroundColor": "#1a1029",
     "memoryBackgroundColor": "#1a1029",
-    "success": "#4ce64c",
+    "success": "#ff5faf",
     "error": "#ff2e63",
-    "warning": "#ffb000"
+    "warning": "#ff9c5f"
   }
 }

@@ -2,4 +2,9 @@
 // instead of ANSI green. Values hold a literal ESC byte.
 APT::Color::Action::Install "[1;38;2;170;235;255m";
 APT::Color::Action::Install-Dependencies "[1;38;2;170;235;255m";
-APT::Color::Action::Upgrade "[1;38;2;170;235;255m";
+APT::Color::Action::Upgrade "[1;38;2;255;105;180m";
+APT::Color::Action::Remove "[1;38;2;255;105;180m";
+APT::Color::Action::Downgrade "[1;38;2;170;235;255m";
+// Hot pink: upgrades, removals, plus field names and package name in 'apt show'.
+APT::Color::Show::Field "[1;38;2;255;105;180m";
+APT::Color::Show::Package "[1;38;2;255;105;180m";
